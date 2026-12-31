@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حسین احمدی — رزومه | Java Backend Developer</title>
+<style>
+  @font-face { font-family: 'Vazirmatn'; src: url('assets/fonts/Vazirmatn-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: block; }
+  @font-face { font-family: 'Vazirmatn'; src: url('assets/fonts/Vazirmatn-Medium.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: block; }
+  @font-face { font-family: 'Vazirmatn'; src: url('assets/fonts/Vazirmatn-SemiBold.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: block; }
+  @font-face { font-family: 'Vazirmatn'; src: url('assets/fonts/Vazirmatn-Bold.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: block; }
+  @font-face { font-family: 'Vazirmatn'; src: url('assets/fonts/Vazirmatn-ExtraBold.woff2') format('woff2'); font-weight: 800; font-style: normal; font-display: block; }
+  @font-face { font-family: 'Inter'; src: url('assets/fonts/Inter-Variable.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: block; }
+
+  :root {
+    --navy-950: #081524;
+    --navy-900: #0B1D31;
+    --navy-800: #102A44;
+    --ink: #12233A;
+    --body: #2C3E53;
+    --muted: #64748B;
+    --line: #E2E8EF;
+    --accent: #0E9F94;
+    --accent-dark: #0A7C74;
+    --accent-soft: #E6F5F3;
+    --side-accent: #5FD6C9;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { background: #E7ECF1; }
+
+  body {
+    font-family: 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
+    color: var(--body);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    display: flex;
+    justify-content: center;
+    padding: 10mm 0;
+  }
+
+  .page {
+    width: 210mm;
+    height: 297mm;
+    background: #fff;
+    display: flex;
+    flex-direction: row;
+    direction: rtl;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 4mm 14mm rgba(15, 35, 58, .22);
+  }
+
+  /* ============ SIDEBAR (right) ============ */
+  .sidebar {
+    width: 66mm;
+    flex: 0 0 66mm;
+    background: linear-gradient(168deg, #0B1F35 0%, #102C48 48%, #0A1F36 100%);
+    color: #DCE7F2;
+    padding: 9mm 6mm 7mm;
+    position: relative;
+    overflow: hidden;
+  }
+  .sidebar::before {
+    content: "";
+    position: absolute;
+    top: -24mm; left: -22mm;
+    width: 70mm; height: 70mm;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(95, 214, 201, .16), transparent 72%);
+    pointer-events: none;
+  }
+  .sidebar::after {
+    content: "";
+    position: absolute;
+    bottom: -28mm; right: -20mm;
+    width: 72mm; height: 72mm;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(56, 132, 255, .18), transparent 70%);
+    pointer-events: none;
+  }
+  .sidebar > * { position: relative; z-index: 1; }
+
+  .photo-card {
+    position: relative;
+    width: 44mm;
+    height: 47mm;
+    margin: 0 auto;
+    border-radius: 7mm;
+    overflow: hidden;
+    background: radial-gradient(125% 95% at 50% 10%, #1D6B76 0%, #134560 42%, #0D2B46 100%);
+    box-shadow: 0 2.4mm 6mm rgba(0, 0, 0, .35), inset 0 0 0 .25mm rgba(255, 255, 255, .1);
+  }
+  .photo-card::before {
+    content: "";
+    position: absolute;
+    width: 33mm; height: 33mm;
+    border-radius: 50%;
+    border: .35mm solid rgba(95, 214, 201, .28);
+    top: 5mm; left: 50%;
+    transform: translateX(-50%);
+  }
+  .photo-card::after {
+    content: "";
+    position: absolute;
+    left: -6mm; right: -6mm; bottom: -16mm;
+    height: 32mm;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(95, 214, 201, .32), transparent);
+  }
+  .photo-card img {
+    position: absolute;
+    left: 50%;
+    bottom: -1.4mm;
+    transform: translateX(-50%);
+    height: 53mm;
+    width: auto;
+    z-index: 1;
+    filter: drop-shadow(0 1.2mm 1.8mm rgba(0, 0, 0, .38));
+  }
+
+  .side-sec { margin-top: 6mm; }
+  .side-title {
+    display: flex;
+    align-items: center;
+    gap: 2mm;
+    font-size: 8.7pt;
+    font-weight: 800;
+    color: #FFFFFF;
+    margin-bottom: 2.4mm;
+  }
+  .side-title .tick {
+    width: 1.3mm; height: 3.5mm;
+    border-radius: 1mm;
+    background: var(--side-accent);
+    flex: 0 0 1.3mm;
+  }
+  .side-title .line {
+    flex: 1;
+    height: .22mm;
+    background: linear-gradient(to left, rgba(255, 255, 255, .3), rgba(255, 255, 255, .03));
+  }
+
+  .ic { width: 3.1mm; height: 3.1mm; display: block; }
+  .ic-box {
+    width: 6.3mm; height: 6.3mm;
+    flex: 0 0 6.3mm;
+    border-radius: 2mm;
+    background: rgba(255, 255, 255, .065);
+    border: .2mm solid rgba(255, 255, 255, .08);
+    display: grid;
+    place-items: center;
+    color: var(--side-accent);
+  }
+
+  ul.plain { list-style: none; }
+
+  .contact li { display: flex; align-items: center; gap: 2.4mm; min-height: 6.3mm; }
+  .contact li + li { margin-top: 1.5mm; }
+  .contact .val {
+    color: #E8F1F9;
+    font-size: 7.6pt;
+    font-weight: 500;
+    text-decoration: none;
+    direction: ltr;
+    unicode-bidi: isolate;
+    font-family: 'Inter', 'Vazirmatn', sans-serif;
+    letter-spacing: .05px;
+    white-space: nowrap;
+  }
+  .contact .val.fa {
+    direction: rtl;
+    font-family: 'Vazirmatn', sans-serif;
+    font-size: 8pt;
+    font-weight: 500;
+  }
+
+  .facts li { display: flex; align-items: center; gap: 2.4mm; }
+  .facts li + li { margin-top: 1.5mm; }
+  .facts .fv { font-size: 8pt; color: #EAF2FA; font-weight: 600; }
+  .facts .fv .lbl { color: #93A9BF; font-weight: 400; }
+
+  .skill-group + .skill-group { margin-top: 2.7mm; }
+  .skill-label {
+    display: flex; align-items: center; gap: 1.4mm;
+    font-size: 7.4pt; font-weight: 700;
+    color: var(--side-accent);
+    margin-bottom: 1.3mm;
+  }
+  .skill-label::before {
+    content: ""; width: 1.1mm; height: 1.1mm; border-radius: 50%;
+    background: var(--side-accent); opacity: .9;
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 1.1mm 1mm; }
+  .chip {
+    font-family: 'Inter', 'Vazirmatn', sans-serif;
+    font-size: 7.35pt;
+    line-height: 1.45;
+    color: #D9E6F2;
+    background: rgba(255, 255, 255, .06);
+    border: .2mm solid rgba(255, 255, 255, .085);
+    border-radius: 9mm;
+    padding: .65mm 2mm;
+    white-space: nowrap;
+  }
+  .chip.hot {
+    background: rgba(95, 214, 201, .16);
+    border-color: rgba(95, 214, 201, .38);
+    color: #C4F4EE;
+    font-weight: 600;
+  }
+
+  /* ============ MAIN (left) ============ */
+  .main {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 9.4mm 8.5mm 6mm 8mm;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hero { margin-bottom: 1mm; }
+  .hero .eyebrow {
+    display: inline-flex; align-items: center; gap: 2mm;
+    font-size: 8.6pt; font-weight: 700; color: var(--accent-dark);
+    margin-bottom: 1.2mm;
+  }
+  .hero .eyebrow::before {
+    content: ""; width: 6mm; height: .55mm; border-radius: 1mm; background: var(--accent);
+  }
+  .hero h1 {
+    font-size: 25pt;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.22;
+    letter-spacing: -.2px;
+  }
+  .hero .role {
+    display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 2mm;
+    margin-top: 1.2mm;
+    font-family: 'Inter', 'Vazirmatn', sans-serif;
+    font-size: 9.6pt;
+    font-weight: 700;
+    color: #263B53;
+  }
+  .hero .role .dot { width: 1.2mm; height: 1.2mm; border-radius: 50%; background: var(--accent); }
+  .hero .role .fa { font-family: 'Vazirmatn', sans-serif; font-weight: 600; color: #43586F; font-size: 8.6pt; }
+  .hero .tagline {
+    margin-top: 1mm;
+    font-size: 8.4pt;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  .section { margin-top: 4.6mm; }
+  .sec-head {
+    display: flex; align-items: center; gap: 2.2mm;
+    margin-bottom: 2.7mm;
+  }
+  .sec-head .tick {
+    width: 1.3mm; height: 4mm; border-radius: 1mm;
+    background: var(--accent);
+    flex: 0 0 1.3mm;
+  }
+  .sec-head h2 {
+    font-size: 11.4pt; font-weight: 800; color: var(--ink);
+    white-space: nowrap;
+  }
+  .sec-head .rule {
+    flex: 1; height: .25mm;
+    background: linear-gradient(to left, #D5DEE8, rgba(213, 222, 232, .1));
+  }
+  .sec-head .side-link {
+    font-family: 'Inter', sans-serif;
+    font-size: 7.4pt; font-weight: 600; color: var(--accent-dark);
+    text-decoration: none; direction: ltr; white-space: nowrap;
+  }
+
+  .summary {
+    font-size: 9.1pt;
+    line-height: 1.95;
+    text-align: justify;
+    color: #2B3D52;
+  }
+  .summary b { color: var(--ink); font-weight: 700; }
+  .summary .nb { white-space: nowrap; }
+
+  .exp-head {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    gap: 4mm;
+  }
+  .role-title { font-size: 10.2pt; font-weight: 800; color: var(--ink); line-height: 1.5; }
+  .org { font-size: 8.6pt; color: #40556D; margin-top: .2mm; line-height: 1.6; }
+  .org .accent { color: var(--accent-dark); font-weight: 700; }
+  .org .sep { color: #9AAABD; margin: 0 .6mm; }
+  .org .latin { font-family: 'Inter', sans-serif; font-size: 7.9pt; color: #5B7088; direction: ltr; unicode-bidi: isolate; }
+  .exp-meta {
+    flex: 0 0 auto;
+    display: flex; flex-direction: column; align-items: flex-end; gap: 1mm;
+  }
+  .date-badge {
+    display: inline-block;
+    background: var(--accent-soft);
+    color: var(--accent-dark);
+    font-size: 7.8pt; font-weight: 700;
+    border-radius: 8mm;
+    padding: .9mm 2.6mm;
+    line-height: 1.5;
+    white-space: nowrap;
+  }
+  .meta-sub { font-size: 7.4pt; color: var(--muted); white-space: nowrap; }
+
+  .proj {
+    position: relative;
+    margin-top: 3.1mm;
+    padding-right: 3.4mm;
+    border-right: .4mm solid #D8E0E9;
+  }
+  .proj::before {
+    content: "";
+    position: absolute;
+    right: -.95mm; top: 1.75mm;
+    width: 1.5mm; height: 1.5mm; border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 .7mm #fff;
+  }
+  .proj h3 {
+    font-size: 9.4pt;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  .proj h3 .pname { color: var(--accent-dark); font-weight: 800; }
+  .proj h3 .psep { color: #A3B1C2; margin: 0 1mm; font-weight: 400; }
+  .proj h3 .pclient { color: #4A5F77; font-weight: 600; }
+  .proj h3 .latin { font-family: 'Inter', 'Vazirmatn', sans-serif; font-size: 8.9pt; font-weight: 700; direction: ltr; unicode-bidi: isolate; }
+  .proj h3 .pname .latin { font-weight: 800; }
+  .stack {
+    direction: ltr;
+    text-align: right;
+    font-family: 'Inter', sans-serif;
+    font-size: 7.3pt;
+    font-weight: 600;
+    color: #0B8A81;
+    letter-spacing: .15px;
+    margin-top: .9mm;
+    line-height: 1.6;
+  }
+
+  .bullets { list-style: none; margin-top: 1.5mm; }
+  .bullets li {
+    position: relative;
+    padding-right: 4mm;
+    font-size: 8.75pt;
+    line-height: 1.8;
+    color: #2E4157;
+    text-align: right;
+  }
+  .bullets li + li { margin-top: .7mm; }
+  .bullets .latin { font-family: 'Inter', 'Vazirmatn', sans-serif; font-size: 8.1pt; font-weight: 600; direction: ltr; unicode-bidi: isolate; }
+  .bullets li::before {
+    content: "";
+    position: absolute;
+    right: .6mm; top: 2.16mm;
+    width: 1.25mm; height: 1.25mm; border-radius: 50%;
+    background: var(--accent);
+    opacity: .9;
+  }
+
+  .mini-list { list-style: none; }
+  .mini-item {
+    position: relative;
+    padding-right: 4mm;
+    padding-bottom: 2.7mm;
+  }
+  .mini-item:last-child { padding-bottom: 0; }
+  .mini-item::before {
+    content: "";
+    position: absolute;
+    right: .6mm; top: 2.15mm;
+    width: 1.25mm; height: 1.25mm; border-radius: 50%;
+    background: var(--accent);
+  }
+  .mini-item h3 { font-size: 9.3pt; font-weight: 700; color: var(--ink); line-height: 1.55; }
+  .mini-item .stack { margin-top: 0; line-height: 1.45; }
+  .mini-item h3 .latin { font-family: 'Inter', sans-serif; font-size: 8.8pt; font-weight: 700; }
+  .mini-item h3 .psep { color: #A3B1C2; margin: 0 1mm; font-weight: 400; }
+  .mini-item h3 .pclient { color: #4A5F77; font-weight: 600; font-size: 8.6pt; }
+  .mini-desc { font-size: 8.5pt; line-height: 1.8; color: #3D5067; margin-top: .4mm; text-align: right; }
+  .mini-desc .latin { font-family: 'Inter', sans-serif; font-size: 7.8pt; font-weight: 600; color: #2F4459; }
+
+  .edu-row {
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 4mm;
+  }
+  .edu-row + .edu-row { margin-top: 3.4mm; }
+  .edu-title { font-size: 9.6pt; font-weight: 700; color: var(--ink); line-height: 1.65; }
+  .edu-org { font-size: 8.4pt; color: #50647B; margin-top: .5mm; }
+
+  .footnote { margin-top: auto; padding-top: 2mm; }
+  .footbar {
+    display: flex; align-items: center; gap: 2mm;
+    font-size: 7pt; color: #8494A6;
+  }
+  .footbar::before, .footbar::after { content: ""; flex: 1; height: .22mm; background: #E3E9F0; }
+
+  /* ============ PRINT ============ */
+  @page { size: A4; margin: 0; }
+  @media print {
+    html, body { background: #fff; padding: 0; margin: 0; display: block; width: 210mm; height: 297mm; }
+    .page { box-shadow: none; margin: 0; }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+  </defs>
+</svg>
+
+<div class="page">
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar">
+    <div class="photo-card">
+      <img src="assets/photo.png" alt="حسین احمدی">
+    </div>
+
+    <section class="side-sec">
+      <div class="side-title"><span class="tick"></span>اطلاعات تماس<span class="line"></span></div>
+      <ul class="plain contact">
+        <li>
+          <span class="ic-box"><svg class="ic"><use href="#i-phone"/></svg></span>
+          <a class="val" dir="ltr" href="tel:+989928092622">۰۹۹۲۸۰۹۲۶۲۲</a>
+        </li>
+        <li>
+          <span class="ic-box"><svg class="ic"><use href="#i-mail"/></svg></span>
+          <a class="val" dir="ltr" href="mailto:h.ahmadi0402@gmail.com">h.ahmadi0402@gmail.com</a>
+        </li>
+        <li>
+          <span class="ic-box"><svg class="ic"><use href="#i-linkedin"/></svg></span>
+          <a class="val" dir="ltr" href="https://www.linkedin.com/in/hossein-ahmadi068">linkedin.com/in/hossein-ahmadi068</a>
+        </li>
+        <li>
+          <span class="ic-box"><svg class="ic"><use href="#i-github"/></svg></span>
+          <a class="val" dir="ltr" href="https://github.com/h-ahmadi68">github.com/h-ahmadi68</a>
+        </li>
+        <li>
+          <span class="ic-box"><svg class="ic"><use href="#i-pin"/></svg></span>
+          <span class="val fa">اصفهان، ایران</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="side-sec">
+      <div class="side-title"><span class="tick"></span>مشخصات فردی<span class="line"></span></div>
+      <ul class="plain facts">
+        <li>
+          <span class="ic-box"><svg class="ic"><use href="#i-user"/></svg></span>
+          <span class="fv"><span class="lbl">سن:</span> ۲۲ سال</span>
+        </li>
+        <li>
+          <span class="ic-box"><svg class="ic"><use href="#i-heart"/></svg></span>
+          <span class="fv"><span class="lbl">تأهل:</span> مجرد</span>
+        </li>
+        <li>
+          <span class="ic-box"><svg class="ic"><use href="#i-shield"/></svg></span>
+          <span class="fv"><span class="lbl">خدمت سربازی:</span> معافیت تحصیلی</span>
+        </li>
+        <li>
+          <span class="ic-box"><svg class="ic"><use href="#i-globe"/></svg></span>
+          <span class="fv"><span class="lbl">زبان انگلیسی:</span> متوسط</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="side-sec">
+      <div class="side-title"><span class="tick"></span>مهارت‌های فنی<span class="line"></span></div>
+
+      <div class="skill-group">
+        <div class="skill-label">بک‌اند و فریم‌ورک‌ها</div>
+        <div class="chips">
+          <span class="chip hot">Java</span>
+          <span class="chip hot">Spring Boot</span>
+          <span class="chip">Spring Framework</span>
+          <span class="chip">RESTful API</span>
+          <span class="chip">Microservices</span>
+          <span class="chip hot">Python</span>
+          <span class="chip">JPA / Hibernate</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-label">داده و پردازش جریانی</div>
+        <div class="chips">
+          <span class="chip hot">Apache Kafka</span>
+          <span class="chip hot">Apache Flink</span>
+          <span class="chip">Redis</span>
+          <span class="chip">PostgreSQL</span>
+          <span class="chip">Event-Driven Architecture</span>
+          <span class="chip">Data Streaming</span>
+          <span class="chip">Real-time Processing</span>
+          <span class="chip">Distributed Systems</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-label">DevOps و ابزارها</div>
+        <div class="chips">
+          <span class="chip">Docker</span>
+          <span class="chip">Docker Compose</span>
+          <span class="chip">Kubernetes</span>
+          <span class="chip">Git</span>
+          <span class="chip">GitLab CI/CD</span>
+          <span class="chip">Maven</span>
+          <span class="chip">JUnit / Testcontainers</span>
+          <span class="chip">Prometheus</span>
+          <span class="chip">OpenAPI / Swagger</span>
+          <span class="chip">SonarQube</span>
+        </div>
+      </div>
+    </section>
+  </aside>
+
+  <!-- ================= MAIN ================= -->
+  <main class="main">
+
+    <header class="hero">
+      <div class="eyebrow">توسعه‌دهنده بک‌اند جاوا</div>
+      <h1>حسین احمدی</h1>
+      <div class="role" dir="ltr">
+        <span>Java Backend Developer</span>
+        <span class="dot"></span>
+        <span>Spring Boot &amp; Distributed Systems</span>
+      </div>
+      <p class="tagline">طراحی و توسعه سرویس‌های مقیاس‌پذیر، رخدادمحور و بلادرنگ برای سیستم‌های توزیع‌شده</p>
+    </header>
+
+    <section class="section">
+      <div class="sec-head"><span class="tick"></span><h2>خلاصه حرفه‌ای</h2><span class="rule"></span></div>
+      <p class="summary">
+        توسعه‌دهنده بک‌اند جاوا و پایتون با <b>بیش از دو سال تجربه پاره‌وقت</b> در شرکت دانش‌بنیان سبحان و همکاری در پروژه‌های <b>سازمان همراه اول (Nile)</b> و <b>شرکت مهیمن (ستاره)</b>؛ مسلط به Java، <span class="nb">Spring Boot</span>، Python و معماری میکروسرویس و رخدادمحور با تجربه عملی در Kafka، Flink، Redis و PostgreSQL و استقرار با Docker، Kubernetes و <span class="nb">GitLab CI/CD</span>. دانشجوی کارشناسی ارشد نرم‌افزار دانشگاه صنعتی اصفهان و علاقه‌مند به سیستم‌های توزیع‌شده و پردازش داده.
+      </p>
+    </section>
+
+    <section class="section">
+      <div class="sec-head"><span class="tick"></span><h2>سوابق کاری</h2><span class="rule"></span></div>
+
+      <div class="exp-head">
+        <div>
+          <div class="role-title">توسعه‌دهنده بک‌اند جاوا</div>
+          <div class="org">
+            <span class="accent">شرکت دانش‌بنیان سبحان</span>
+            <span class="sep">·</span>
+            <span>نرم‌افزار، هوش مصنوعی و تحلیل داده</span>
+            <span class="sep">·</span>
+            <a class="latin" href="https://www.sobhan.tech/" style="text-decoration:none;color:inherit">sobhan.tech</a>
+          </div>
+        </div>
+        <div class="exp-meta">
+          <span class="date-badge">۱۴۰۳ – اکنون</span>
+          <span class="meta-sub">پاره‌وقت · اصفهان</span>
+        </div>
+      </div>
+
+      <div class="proj">
+        <h3><span class="pname">پروژه <span class="latin">Nile</span></span><span class="psep">—</span><span class="latin">Streaming Processing</span><span class="psep">|</span><span class="pclient">سازمان همراه اول (MCI)</span></h3>
+        <ul class="bullets">
+          <li>توسعه پردازش جریانی (<span class="latin">Streaming Processing</span>) برای سازمان همراه اول (MCI).</li>
+        </ul>
+      </div>
+
+      <div class="proj">
+        <h3><span class="pname">پروژه ستاره</span><span class="psep">—</span>پلتفرم <span class="latin">DIAP</span>؛ <span class="latin">Pipeline Builder</span> و <span class="latin">RAS</span><span class="psep">|</span><span class="pclient">شرکت مهیمن (Mohaymen ICT)</span></h3>
+        <div class="stack">Java 21 · Spring Boot 3 · Apache Kafka · PostgreSQL · Redis · OpenAPI · JUnit 5 · GitLab CI</div>
+        <ul class="bullets">
+          <li>توسعه Pipeline Builder در پلتفرم DIAP برای طراحی، ویرایش و مدیریت پایپ‌لاین‌های داده با REST API و JPA/PostgreSQL و Redis.</li>
+        </ul>
+      </div>
+
+      <div class="proj">
+        <h3><span class="pname">پروژه <span class="latin">MCP HR Chatbot</span></span><span class="psep">—</span>دستیار منابع انسانی با LLM و MCP</h3>
+        <div class="stack">Python · FastAPI · Chainlit · FastMCP (MCP) · OpenAI API · PostgreSQL · Docker Compose</div>
+        <ul class="bullets">
+          <li>توسعه چت‌بات منابع انسانی با Python، FastAPI و Chainlit روی پروتکل MCP (FastMCP) و اتصال به LLM با Tool Calling برای پاسخ به سوالات مرخصی.</li>
+          <li>پیاده‌سازی ابزارهای MCP، کنترل دسترسی مدیرمحور و محاسبه مرخصی ساعتی/روزانه با تقویم جلالی؛ مخازن PostgreSQL ثابت/پویا، پاسخ استریمی و استقرار با Docker Compose.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="sec-head">
+        <span class="tick"></span><h2>پروژه‌های شخصی</h2><span class="rule"></span>
+        <a class="side-link" href="https://github.com/h-ahmadi68" dir="ltr">github.com/h-ahmadi68</a>
+      </div>
+      <ul class="mini-list">
+        <li class="mini-item">
+          <h3><span class="latin">Flink Request Counter</span><span class="psep">—</span>شمارش جریانی درخواست‌ها با <span class="latin">Apache Flink</span></h3>
+          <div class="stack">Spring Boot · Apache Flink · Redis · Docker</div>
+          <p class="mini-desc">شمارش درخواست‌های هر کاربر با Keyed State و مجموع درخواست‌ها با Operator State؛ مدیریت جاب‌ها از طریق REST API، ذخیره نتایج در Redis و تست با Flink Test Harness، Testcontainers و MiniCluster.</p>
+        </li>
+        <li class="mini-item">
+          <h3><span class="latin">Payment Analytics Pipeline</span><span class="psep">—</span>پردازش رویدادهای پرداخت با <span class="latin">Kafka</span> و <span class="latin">Flink</span></h3>
+          <div class="stack">Spring Boot · Apache Kafka · Apache Flink · Redis · Docker Compose</div>
+          <p class="mini-desc">دریافت رویدادهای پرداخت از طریق REST و انتشار در Kafka، ساخت و اجرای پویای جاب‌های Flink از طریق API و ذخیره نتایج تجمیعی در Redis؛ راه‌اندازی زیرساخت با Docker Compose.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <div class="sec-head"><span class="tick"></span><h2>تحصیلات</h2><span class="rule"></span></div>
+      <div class="edu-row">
+        <div>
+          <div class="edu-title">کارشناسی ارشد مهندسی کامپیوتر — گرایش نرم‌افزار</div>
+          <div class="edu-org">دانشگاه صنعتی اصفهان</div>
+        </div>
+        <span class="date-badge">۱۴۰۵ – اکنون</span>
+      </div>
+      <div class="edu-row">
+        <div>
+          <div class="edu-title">کارشناسی مهندسی کامپیوتر</div>
+          <div class="edu-org">دانشگاه اصفهان · معدل: ۱۶٫۶۳</div>
+        </div>
+        <span class="date-badge">۱۴۰۱ – ۱۴۰۵</span>
+      </div>
+    </section>
+
+  </main>
+</div>
+</body>
+</html>
