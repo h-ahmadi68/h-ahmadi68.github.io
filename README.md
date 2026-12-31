@@ -4,8 +4,9 @@
 
 ## مشاهده آنلاین
 
-- [نسخه فارسی](resume-fa.html)
-- [English version](resume-en.html)
+- [صفحه اصلی رزومه](https://h-ahmadi68.github.io/)
+- [نسخه فارسی](https://h-ahmadi68.github.io/resume-fa.html)
+- [English version](https://h-ahmadi68.github.io/resume-en.html)
 
 ## دانلود PDF
 
