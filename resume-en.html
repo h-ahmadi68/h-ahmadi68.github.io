@@ -381,6 +381,102 @@
   .edu-title { font-size: 9.5pt; font-weight: 700; color: var(--ink); line-height: 1.5; }
   .edu-org { font-size: 8.4pt; color: #50647B; margin-top: .8mm; }
 
+  /* ============ MOBILE / RESPONSIVE (screen only) ============ */
+  .mobile-hero { display: none; }
+  @media screen and (max-width: 840px) {
+    html { -webkit-text-size-adjust: 100%; }
+    body { display: block; padding: 0; margin: 0; background: #E7ECF1; }
+    .page {
+      display: block; width: 100%; max-width: 760px; height: auto; min-height: 0;
+      margin: 0 auto; overflow: visible; box-shadow: 0 8px 30px rgba(15, 35, 58, .16);
+    }
+    .sidebar { width: 100%; flex: none; padding: 26px 18px 24px; overflow: hidden; }
+    .sidebar::before { width: 220px; height: 220px; top: -80px; }
+    .sidebar::after { width: 230px; height: 230px; bottom: -95px; }
+    .photo-card {
+      width: 104px; height: 112px; border-radius: 18px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, .35), inset 0 0 0 1px rgba(255, 255, 255, .1);
+    }
+    .photo-card::before { width: 76px; height: 76px; top: 12px; border-width: 1px; }
+    .photo-card::after { left: -16px; right: -16px; bottom: -36px; height: 72px; }
+    .photo-card img { height: 126px; bottom: -4px; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, .38)); }
+
+    .mobile-hero { display: block; text-align: center; margin-top: 16px; }
+    .mobile-hero .mh-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 11.5px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+      color: var(--side-accent); margin-bottom: 4px;
+    }
+    .mobile-hero .mh-eyebrow::before { content: ""; width: 22px; height: 2px; border-radius: 2px; background: var(--side-accent); }
+    .mobile-hero h1 { font-size: 30px; line-height: 1.25; font-weight: 800; color: #fff; letter-spacing: -.3px; }
+    .mobile-hero .mh-role {
+      margin-top: 6px; font-size: 13px; font-weight: 600; color: #D9E6F2; line-height: 1.6;
+    }
+    .mobile-hero .mh-tagline { margin-top: 8px; font-size: 12.5px; line-height: 1.75; color: #A9BDD3; }
+
+    .side-sec { margin-top: 22px; }
+    .side-title { font-size: 13px; gap: 8px; margin-bottom: 10px; }
+    .side-title .tick { width: 4px; height: 15px; border-radius: 2px; flex-basis: 4px; }
+    .side-title .line { height: 1px; }
+    .ic { width: 17px; height: 17px; }
+    .ic-box { width: 32px; height: 32px; flex-basis: 32px; border-radius: 9px; border-width: 1px; }
+    .contact li { min-height: 32px; gap: 10px; align-items: flex-start; }
+    .contact .ic-box { margin-top: 1px; }
+    .contact li + li { margin-top: 7px; }
+    .contact .val { font-size: 13px; white-space: normal; overflow-wrap: anywhere; line-height: 1.6; }
+    .facts { display: grid; grid-template-columns: 1fr; gap: 9px; }
+    .facts li { gap: 10px; }
+    .facts li + li { margin-top: 0; }
+    .facts .fv { font-size: 13px; line-height: 1.6; }
+    .skill-group + .skill-group { margin-top: 14px; }
+    .skill-label { font-size: 11px; gap: 6px; margin-bottom: 7px; }
+    .skill-label::before { width: 5px; height: 5px; }
+    .chips { gap: 6px 5px; }
+    .chip { font-size: 11.5px; line-height: 1.5; padding: 4px 11px; border-radius: 999px; border-width: 1px; }
+
+    .main { width: 100%; padding: 24px 18px 30px; display: block; }
+    .main .hero { display: none; }
+    .section { margin-top: 26px; }
+    .main > .section:first-of-type { margin-top: 0; }
+    .sec-head { gap: 9px; margin-bottom: 13px; }
+    .sec-head .tick { width: 4px; height: 16px; flex-basis: 4px; border-radius: 2px; }
+    .sec-head h2 { font-size: 17px; letter-spacing: .5px; }
+    .sec-head .rule { height: 1px; }
+    .sec-head .side-link { font-size: 11.5px; }
+    .summary { font-size: 14px; line-height: 1.85; text-align: left; }
+    .exp-head { flex-direction: column; align-items: stretch; gap: 8px; }
+    .role-title { font-size: 17px; line-height: 1.45; }
+    .org { font-size: 13px; line-height: 1.7; margin-top: 2px; }
+    .exp-meta { flex-direction: row; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .date-badge { font-size: 11.5px; padding: 3px 11px; border-radius: 999px; line-height: 1.6; }
+    .meta-sub { font-size: 11.5px; white-space: normal; }
+    .proj { margin-top: 20px; padding-left: 15px; border-left-width: 2px; }
+    .proj::before { width: 8px; height: 8px; top: 6px; left: -4.5px; box-shadow: 0 0 0 3px #fff; }
+    .proj h3 { font-size: 15px; line-height: 1.6; }
+    .proj h3 .psep { margin: 0 4px; }
+    .stack { font-size: 11.5px; line-height: 1.75; margin-top: 5px; letter-spacing: 0; }
+    .bullets { margin-top: 7px; }
+    .bullets li { font-size: 14px; line-height: 1.8; padding-left: 17px; }
+    .bullets li + li { margin-top: 7px; }
+    .bullets li::before { width: 5px; height: 5px; left: 2px; top: 9px; }
+    .mini-item { padding-left: 17px; padding-bottom: 18px; }
+    .mini-item::before { width: 5px; height: 5px; left: 2px; top: 9px; }
+    .mini-item h3 { font-size: 15px; line-height: 1.6; }
+    .mini-item .stack { line-height: 1.6; }
+    .mini-desc { font-size: 13.5px; line-height: 1.8; margin-top: 5px; }
+    .edu-row { align-items: flex-start; gap: 10px; }
+    .edu-row + .edu-row { margin-top: 18px; }
+    .edu-title { font-size: 15px; line-height: 1.5; }
+    .edu-org { font-size: 12.5px; line-height: 1.55; margin-top: 4px; }
+  }
+  @media screen and (min-width: 600px) and (max-width: 840px) {
+    body { padding: 24px 16px; }
+    .page { border-radius: 18px; overflow: hidden; }
+  }
+  @media screen and (max-width: 480px) {
+    .sec-head .side-link { display: none; }
+  }
+
   /* ============ PRINT ============ */
   @page { size: A4; margin: 0; }
   @media print {
@@ -410,6 +506,13 @@
   <aside class="sidebar">
     <div class="photo-card">
       <img src="assets/photo.png" alt="Hossein Ahmadi">
+    </div>
+
+    <div class="mobile-hero">
+      <div class="mh-eyebrow">Java Backend Developer</div>
+      <h1>Hossein Ahmadi</h1>
+      <div class="mh-role">Spring Boot · Microservices · Event-Driven &amp; Real-Time Data Streaming</div>
+      <p class="mh-tagline">Building scalable, event-driven, and real-time backend services for distributed systems.</p>
     </div>
 
     <section class="side-sec">
